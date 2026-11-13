@@ -1,16 +1,29 @@
 services:
+  rqlite:
+    image: docker.io/rqlite/rqlite:latest
+    container_name: pi-otlp-example-rqlite
+    restart: unless-stopped
+    networks:
+      # Isolated to the example app; otel-collector cannot reach this database
+      - example-internal-net
+
   example-app:
     build: .
     container_name: pi-otlp-example
     restart: unless-stopped
+    depends_on:
+      - rqlite
     environment:
       - OTEL_SERVICE_NAME=pi-otlp-example
       - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
       - OTEL_EXPORTER_OTLP_PROTOCOL=grpc
+      - RQLITE_URL=http://rqlite:4001
       - INTERVAL_SECONDS=2.0
     networks:
+      - example-internal-net
       - pi-otlp-net
 
 networks:
+  example-internal-net:
   pi-otlp-net:
     external: true
