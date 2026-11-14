@@ -15,10 +15,14 @@ elif [ ! -f .env ]; then
 fi
 
 if podman compose version &>/dev/null; then
-    podman compose "${ENV_ARGS[@]}" --profile full up -d --remove-orphans
+    COMPOSE=(podman compose)
 elif command -v podman-compose &>/dev/null; then
-    podman-compose "${ENV_ARGS[@]}" --profile full up -d --remove-orphans
+    COMPOSE=(podman-compose)
 else
     echo "ERROR: neither 'podman compose' nor 'podman-compose' is available." >&2
     exit 1
 fi
+
+"${COMPOSE[@]}" "${ENV_ARGS[@]}" --profile full pull || true
+"${COMPOSE[@]}" "${ENV_ARGS[@]}" --profile full down --remove-orphans || true
+"${COMPOSE[@]}" "${ENV_ARGS[@]}" --profile full up -d --remove-orphans
