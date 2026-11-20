@@ -2,7 +2,7 @@ services:
   rqlite:
     image: docker.io/rqlite/rqlite:latest
     container_name: pi-otlp-example-rqlite
-    restart: unless-stopped
+    restart: always
     networks:
       # Isolated to the example app; otel-collector cannot reach this database
       - example-internal-net
@@ -10,7 +10,7 @@ services:
   example-app:
     build: .
     container_name: pi-otlp-example
-    restart: unless-stopped
+    restart: always
     depends_on:
       - rqlite
     environment:

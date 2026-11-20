@@ -4,7 +4,7 @@ services:
   otel-collector:
     image: docker.io/otel/opentelemetry-collector-contrib:latest
     container_name: otel-collector
-    restart: unless-stopped
+    restart: always
     profiles: ["full"]
     command: ["--config=/etc/otelcol/config.yaml"]
     volumes:
@@ -27,7 +27,7 @@ services:
   victoriametrics:
     image: victoriametrics/victoria-metrics:latest
     container_name: victoriametrics
-    restart: unless-stopped
+    restart: always
     command:
       - "-storageDataPath=/vmdata"
       - "-retentionPeriod=${VM_RETENTION_PERIOD:-6}"
@@ -54,7 +54,7 @@ services:
   victorialogs:
     image: victoriametrics/victoria-logs:latest
     container_name: victorialogs
-    restart: unless-stopped
+    restart: always
     profiles: ["full"]
     command:
       - "-storageDataPath=/vldata"
@@ -79,7 +79,7 @@ services:
   victoriatraces:
     image: victoriametrics/victoria-traces:latest
     container_name: victoriatraces
-    restart: unless-stopped
+    restart: always
     profiles: ["full"]
     command:
       - "-storageDataPath=/vtdata"
@@ -104,7 +104,7 @@ services:
   grafana:
     image: docker.io/grafana/grafana-oss:latest
     container_name: grafana
-    restart: unless-stopped
+    restart: always
     depends_on:
       - victoriametrics
     ports:
