@@ -114,6 +114,7 @@ services:
     volumes:
       - grafanadata:/var/lib/grafana
       - ./provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
     networks:
       - pi-otlp-net
     environment:
