@@ -17,7 +17,7 @@
       "title": "Upstream gRPC Latency (ProcessRemoteMessage)",
       "description": "p50, p95, and p99 latency of ProcessRemoteMessage RPCs from espnow-gateway-service to backends",
       "gridPos": { "h": 9, "w": 12, "x": 0, "y": 0 },
-      "datasource": { "type": "prometheus", "uid": "victoriametrics" },
+      "datasource": { "type": "prometheus" },
       "fieldConfig": {
         "defaults": {
           "unit": "ms",
@@ -58,7 +58,7 @@
       "title": "Downlink Serial + ESP-NOW Latency",
       "description": "p50, p95, and p99 latency from serial TX to ESP-NOW hardware ACK",
       "gridPos": { "h": 9, "w": 12, "x": 12, "y": 0 },
-      "datasource": { "type": "prometheus", "uid": "victoriametrics" },
+      "datasource": { "type": "prometheus" },
       "fieldConfig": {
         "defaults": {
           "unit": "ms",
@@ -98,7 +98,7 @@
       "type": "timeseries",
       "title": "Average Latency (Upstream vs Downlink)",
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 9 },
-      "datasource": { "type": "prometheus", "uid": "victoriametrics" },
+      "datasource": { "type": "prometheus" },
       "fieldConfig": {
         "defaults": {
           "unit": "ms",
@@ -133,7 +133,7 @@
       "type": "timeseries",
       "title": "ESP-NOW Packet Rate (per minute)",
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 9 },
-      "datasource": { "type": "prometheus", "uid": "victoriametrics" },
+      "datasource": { "type": "prometheus" },
       "fieldConfig": {
         "defaults": {
           "unit": "short",
