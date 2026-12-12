@@ -102,7 +102,9 @@ services:
         max-file: "2"
 
   grafana:
-    image: docker.io/grafana/grafana-oss:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.grafana
     container_name: grafana
     restart: always
     depends_on:
@@ -120,7 +122,7 @@ services:
       - GF_ALERTING_ENABLED=${GRAFANA_ALERTING_ENABLED:-false}
       - GF_USERS_ALLOW_SIGN_UP=false
       - GF_SERVER_CONNECTIONS_MAX=${GRAFANA_SERVER_CONNECTIONS_MAX:-10}
-      - GF_INSTALL_PLUGINS=${GRAFANA_PLUGINS:-}
+      - GF_PATHS_PLUGINS=/opt/grafana-plugins
     deploy:
       resources:
         limits:

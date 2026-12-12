@@ -24,5 +24,6 @@ else
 fi
 
 "${COMPOSE[@]}" "${ENV_ARGS[@]}" --profile full pull || true
+"${COMPOSE[@]}" "${ENV_ARGS[@]}" --profile full build
 "${COMPOSE[@]}" "${ENV_ARGS[@]}" --profile full down --remove-orphans || true
 "${COMPOSE[@]}" "${ENV_ARGS[@]}" --profile full up -d --remove-orphans
