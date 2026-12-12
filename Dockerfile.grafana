@@ -1,2 +1,5 @@
 FROM docker.io/grafana/grafana-oss:latest
+USER root
+RUN mkdir -p /opt/grafana-plugins && chown -R 472:472 /opt/grafana-plugins
+USER 472
 RUN grafana cli --pluginsDir /opt/grafana-plugins plugins install victoriametrics-logs-datasource
